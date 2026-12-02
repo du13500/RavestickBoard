@@ -2,6 +2,10 @@
 
 **Fortgeschrieben 02.12.2026 für v0.8.4-dev (neue Zeile „HTTP-Anfragen wegen Host/Origin abgewiesen (403)“; bis dahin keine neuen Diagnosezeilen gegenüber 0.7.0; zwei Diagnosetexte ohne Versionsklammern; neuester Abschnitt oben). Die älteren Abschnitte beschreiben den Stand ihrer Version.**
 
+## Diagnose-Ergänzung v0.8.4 – Host-/Origin-Prüfung (02.12.2026)
+
+- **Neue Zeile im Kopf der Textdatei** (unter „HTTP-Anfragen wegen knappem Heap vertagt (503)“): „HTTP-Anfragen wegen Host/Origin abgewiesen (403): n“. Im Normalbetrieb steht dort 0; ein Wert größer 0 heißt, dass eine Anfrage mit Hostnamen im Host-Kopf oder fremdem Origin-Kopf kam (Testplan G3 bis G5 lösen das absichtlich aus).
+
 ## Referenzwerte aus dem Hardwaretest von 0.7.1 (26.11.2026)
 
 Nach 73 Minuten Betrieb mit einem Gerät (Puffer „begrenzt“, WPA2, Entwicklungsbuild mit 20-ms-Messung): Neustartgrund „Einschalten“, keine Absturzspur, 67 Aufträge ohne Fehler, 3031 BLE-Writes ohne Fehler, 2928 Bestätigungen ohne Prüfsummenfehler, 0 Notify-Timeouts, 0 Anfragen wegen knappem Heap vertagt. Freier Heap im Leerlauf 38.760 Byte, minimal freier Heap und System-Minimum 19.560 Byte (nach etwa 195 s erreicht, danach unverändert), größter freier Block 31.732 Byte, „Nach WLAN-AP“ 68.476 Byte frei. Längste Webanfrage `/api/library` mit 2.199 ms. Diese Werte dienen als Vergleich für spätere Tests.

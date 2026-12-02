@@ -133,15 +133,15 @@ Entschieden (Absprache vom 3.11.2026): Animationen sind GIFs und „gezeichnete�
 Ziel ist, fertig zu werden. Frame-Editor, BDF-Import und Deutsch/Englisch gehören vor 1.0.0 hinein.
 
 1. **0.7.2 – Stabilisieren (erledigt):** 0.7.2 ist getestet (26.11.2026). Offen aus 0.7.1: D5, F4, L2, L3, L5. Tag `archiv-bis-0.6.1.11` ist noch zu setzen.
-2. **0.8.0 – Schwenk und Frame-Editor (ANM-06):** gebaut; Compile und Hardwaretest offen. Danach 0.8.1 mit Textwerkzeug und Formen, sofern der Test zeigt, dass der Editor taugt.
-3. **0.9.0 – BDF-Import:** Grundlage `Sammlung_Schriftimport_BDF` (im Projekt).
+2. **0.8.x – Schwenk und Frame-Editor (ANM-06):** 0.8.0 bis 0.8.3 gebaut, 0.8.3 getestet (Rückfallversion). **0.8.4** bringt Handy-Bedienung, Zeichensatz, Textwerkzeug und Host-/Origin-Prüfung (gebaut 02.12.2026; Compile und Hardwaretest offen). **0.8.5** ist die Uhr-Animation (Grundlage `Sammlung_Uhr_Animation` im Projekt).
+3. **0.9.0 – BDF-Import (nach der Uhr):** Grundlage `Sammlung_Schriftimport_BDF` (im Projekt); importierte Schriften erscheinen automatisch in Lauftext, Blocktext und Textwerkzeug.
 4. **0.9.x – Deutsch/Englisch:** Grundlage `Sammlung_Mehrsprachigkeit_DE_EN` (im Projekt); dabei die rund 75 englischen Kommentare im Code übersetzen bzw. vereinheitlichen.
 5. **0.9.y – Feinschliff:** nur Fehler, Doku-Check, Gesamttest.
 6. **1.0.0 – Release:** Feature-Freeze, letzter Hardwaretest, Doku vollständig.
 
 Entscheidungen dazu: Arduino-ESP32 bleibt bei **3.3.12** (ein Wechsel auf 4.x nicht mit einem Hardwaretest mischen, spätestens nach 0.9.0 neu bewerten, nicht kurz vor 1.0.0). Der Chip bleibt vorerst **ESP32-C3** (Kriterium: `Entscheidung_Messkriterium_ESP32-C3` im Projekt); nach der Messung mit dem Frame-Editor (0.8.0) neu bewerten. **Der Editor ist keine Kernfunktion**: Für ihn werden keine anderen Funktionen geopfert (Felix am 26.11.2026); lässt er sich nur mit einem größeren Chip oder weniger Animationen halten, geht die Abwägung zu Lasten des Editors.
 
-**Ideen nach 0.8.0, noch ohne Termin:** eine Uhrzeit-Animation für Festivals (Handy erzeugt die Frames mit festen Platzhaltern für Stunde und Minute; Details: `Sammlung_Uhr_Animation` im Projekt); die Mischfarben als Ambiente-Farben anbieten; die aktive WLAN-Treiberkonfiguration nach dem Start auslesen und in der Diagnose zeigen (Wirkung der Pufferbegrenzung belegen).
+**Ideen nach 0.8.0 (die Uhr ist inzwischen als 0.8.5 eingeplant; die Mischfarben stehen seit 0.8.3 unter Ambiente):** eine Uhrzeit-Animation für Festivals (Handy erzeugt die Frames mit festen Platzhaltern für Stunde und Minute; Details: `Sammlung_Uhr_Animation` im Projekt); die Mischfarben als Ambiente-Farben anbieten; die aktive WLAN-Treiberkonfiguration nach dem Start auslesen und in der Diagnose zeigen (Wirkung der Pufferbegrenzung belegen).
 
 **Stand 0.6.1.0:** Dateien liegen als `/rb-anim/a<ID>.rba` im Dateisystem der Bibliothek (LittleFS); die Größe der Partition wurde nicht aus dem Partitionsschema gelesen, der Sketch prüft den freien Platz zur Laufzeit (Reserve 24 KiB, höchstens 40 Animationen). Das Warten auf die Bestätigung je Paket ist unverändert (feste Pause plus Antwortprüfung); eine Beschleunigung bleibt Kandidat nach der Messung der Übertragungsdauer. Weitere Ideen (nicht scrappen): die Testbilder (Nummer, Vollbildfarbe, Balken) als Grundlage für Zähler oder Uhrzeit, siehe Themenspeicher.
 

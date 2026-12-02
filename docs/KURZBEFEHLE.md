@@ -5,7 +5,7 @@ Mit einem Kurzbefehl schickst du einen Lauftext, startest eine Kurzwahl oder spi
 Wichtig vorab:
 
 - Das Handy muss mit dem WLAN **RavestickBoard** verbunden sein. Ohne diese Verbindung erreicht der Kurzbefehl das Board nicht.
-- Das Board hat immer die Adresse **http://192.168.4.1**.
+- Das Board hat immer die Adresse **http://192.168.4.1**. Seit 0.8.4 lehnt es Anfragen ab (403), deren Host ein Name statt einer IP-Adresse ist; in Kurzbefehlen also immer die IP-Adresse eintragen, keinen Hostnamen.
 - Dieses WLAN hat kein Internet. Das Handy bleibt trotzdem verbunden, wenn du beim Hinweis „Kein Internetzugang“ die Verbindung behältst. Siri braucht für die Spracherkennung meist mobile Daten; die Anfrage an das Board läuft trotzdem über das WLAN.
 - Auf echter Hardware teilweise geprüft (Stand 26.11.2026): Der iPhone-Kurzbefehl „Tafeltext“ mit Siri funktioniert, die Anleitung war verständlich. Kurzwahl und Animation per Kurzbefehl sowie die Antwort 409 bei laufender Übertragung sind noch nicht getestet; Bilder der richtigen Konfiguration (iPhone) fehlen noch.
 
