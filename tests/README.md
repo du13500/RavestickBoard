@@ -1,6 +1,6 @@
 # Offline-Tests
 
-**Aktuell: v0.8.3-dev** (Abschnitt „v0.6.0.0-dev bis v0.8.3-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0803.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0802.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0802.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
+**Aktuell: v0.8.4-dev** (Abschnitt „v0.6.0.0-dev bis v0.8.4-dev“ unten). **Die Tests älterer Versionen sind nicht mehr im Repo (sie liegen in der Git-Geschichte); die Abschnitte unten nennen sie nur als Geschichte.** Hauptprüfung: `python tests/test_build_0804.py` (`RB_SKIP_DOCS=1` überspringt die Doku-Prüfung). Browsertests: `python tests/test_browser_<name>_0804.py` (Playwright mit Chromium); Hosttests: `python tests/host_<name>_0804.py` (g++). `decl_order.py` und `arduino_prototypes.py` erwarten den Pfad der `.ino` als Argument.
 
 - `python tests/test_build_4253.py`: prüft Version, Schema-Konstanten, gzip/ETag, JavaScript/C++-Syntax und JSON-Chunks. Enthält Regressionen auf die sieben `<span>`-Menülabels, bereits gerenderte Kurzwahl-SVGs und den initialen Home-Zustand.
 - `python tests/browser_hotfix_smoke.py`: prüft mit einem headless Chromium und simulierten lokalen APIs die sichtbare Startansicht, den Ladezustand, das Hauptmenü und den Wechsel Home ↔ Texteditor.
@@ -23,7 +23,10 @@ Der Browser-Test erfordert Playwright und Chromium; Arduino-Boardpaket und reale
 
 `python tests/test_0431.py` prüft die JavaScript-Syntax, HTML/gzip-/ETag-Konsistenz, die korrigierte Versionskennung, den entkoppelten Diagnose-TXT-Download und die interaktive Darstellung in drei Chromium-Mobilgrößen. Der Stream-Puffer wurde außerdem separat mit einem Host-C++-Test kompiliert. Dies ersetzt **keinen Arduino-Gesamtcompile** und keinen Heap-/BLE-Test auf dem ESP32.
 
-## v0.6.0.0-dev bis v0.8.3-dev (3.11.2026 bis 27.11.2026)
+## v0.6.0.0-dev bis v0.8.4-dev (3.11.2026 bis 02.12.2026)
+
+- **Neu in 0.8.4:** Die Tests tragen die Endung `0804`. `test_browser_handy_0804.py` prüft das Symbolfenster (automatische Höhe, Griff, Grenzen, gemerkte Höhe, Neuladen, Doppeltipp, Tastatur), `touch-action:none` am Schwenk-Zeichenfeld, Editor-Zoom unter 100 % und den ausgeblendeten Schalter „Verschieben“ im gesperrten Editor. `test_browser_text_0804.py` prüft das Textwerkzeug (Fenster, Schriftliste = `RB_FONT_NAMES`, Farbe, schwebender Block, Gleichheit der Pixel mit dem Lauftext-Maler, Verschieben, Ändern, ✓, ✗, Rückgängig/Wiederherstellen, alle Schriften, Text breiter als das Bild, Symbol über das Symbolfenster). `host_origin_0804.py` prüft `rbHostIsIp`/`rbOriginOk` mit dem echten Sketch-Code und die Einbindung in beide Routen-Wrapper. `test_render_parity_0804.py` deckt neue Zeichen und Apostrophe ab; `test_browser_import_0804.py` den Ambiente-Umschalter. Der Firmware-Vergleich im Build-Test läuft gegen 0.8.3 statt 0.7.2.
+- Die Tests der Endungen `0802` und `0803` sind entfernt (liegen in der Git-Geschichte).
 
 - **Neu in 0.8.3:** Die Tests tragen die Endung `0803`. `test_browser_import_0803.py` prüft 1:1-Knopf und Rahmengröße, Bahn bewegen (Griff, Zurücksetzen, Kachelmodus), den Verlauf der Import-Maske (Rückgängig/Wiederherstellen für Schwenk und GIF-Zuschnitt), Duplizieren/Neu, Linie/Rechteck/Kreis und die sieben Mischfarben (gesendete Anfragen). `test_browser_anim_0803.py` deckt die Animationsmaske weiter ab.
 

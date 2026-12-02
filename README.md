@@ -4,14 +4,14 @@
 <p align="center"><strong>Offline-Webcontroller für die 64 × 16-Pixel-LED-Tafel CoolLEDX / CoolLED1248 mit ESP32-C3.</strong><br>
 Entstanden aus einer Festival-Banane und dem Wunsch, mehr aus der ursprünglichen CoolLED1248-App herauszuholen.</p>
 <p align="center">
-<img alt="Version" src="https://img.shields.io/badge/version-v0.8.3--dev-7056d8">
+<img alt="Version" src="https://img.shields.io/badge/version-v0.8.4--dev-7056d8">
 <img alt="Hardware" src="https://img.shields.io/badge/hardware-ESP32--C3-007c91">
 <img alt="Status" src="https://img.shields.io/badge/status-dev%20hardware%20test%20pending-f3b653">
 <img alt="Lizenz" src="https://img.shields.io/badge/license-MIT-brightgreen">
 <img alt="Mission" src="https://img.shields.io/badge/mission-hugs%20and%20love-ff69b4">
 </p>
 
-> **Aktueller Entwicklungskandidat: v0.8.3-dev (27.11.2026), nur Weboberfläche.** Import-Maske mit **1:1-Knopf**, **Bahn bewegen** im Schwenk, **Rückgängig/Wiederherstellen**; im Frame-Editor **Duplizieren**, echtes **Neu** und **Linie, Rechteck, Kreis**; sieben **Mischfarben** unter Ambiente. **Kompiliert** (Programmspeicher 1.624.683 Byte, 77 %; globale Variablen 79.488 Byte), Hardwaretest steht aus. **Rückfallversion ist v0.7.2** (am 26.11.2026 auf echter Hardware getestet, 28 Minuten ohne Fehler und Neustart). Einzelheiten: [CHANGELOG](CHANGELOG.md).
+> **Aktueller Entwicklungskandidat: v0.8.4-dev (02.12.2026).** Bedienung auf dem Handy (Schwenk-Maske ohne Seitenscrollen, Symbolfenster mit automatischer Höhe und Griff, Editor-Zoom bis 40 %), neue Zeichen (€ $ ç Ç Ş ş Ğ ğ İ ı, einheitlicher Apostroph, kleines k), Ambiente mit **Basisfarben/Mischfarben**, Pille „nicht unterstützt“ bei UX-Tafeln, **Textwerkzeug im Zeichen-Editor** und in der Firmware die **Host-/Origin-Prüfung**. Nicht kompiliert, noch nicht auf der Hardware getestet. **Rückfallversion ist v0.8.3** (Hardwaretest am 27.11./02.12.2026: 77 von 87 Schritten in Ordnung, keine Fehler). Einzelheiten: [CHANGELOG](CHANGELOG.md).
 
 ## Was ist RavestickBoard?
 
@@ -47,13 +47,21 @@ Ausführlich nach Themen: **[docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**.
 - **Einstellungen:** WLAN-Passwort ändern (Zurücksetzen per BOOT-Taste), WLAN-Puffer und WPA2/WPA3, JSON-Backup mit Auswahl (Bibliothek, Programme, Animationen, Kurzwahlen).
 - **Kurzbefehle:** Lauftext, Kurzwahl oder Animation ohne Browser auslösen, mit der Kurzbefehle-App/Siri am iPhone oder einer App unter Android ([docs/KURZBEFEHLE.md](docs/KURZBEFEHLE.md)).
 
-## Aktuell: v0.8.3-dev
+## Aktuell: v0.8.4-dev
+
+- **Handy:** Schwenk-Maske verschiebt den Rahmen, nicht die Seite; Symbolfenster mit automatischer Höhe (niedrig bei Kategorien, hoch bei „Alle Symbole“/Suche) und ziehbarem Griff mit gemerkter Höhe; Editor-Zoom bis 40 %; „Verschieben“ verschwindet, wenn der Editor „Bitte Querformat“ zeigt.
+- **Zeichensatz:** kleines k in „Original · Normal“ korrigiert; neu in allen Schriften $, ç/Ç, Ş/ş, Ğ/ğ, İ, ı (€ auch in Engschrift und Mini); ’ ‘ ´ und Verwandte werden zu einem Apostroph.
+- **Ambiente:** Umschalter **Basisfarben | Mischfarben** (beim Öffnen immer Basisfarben), Hinweis „Kann auf der Tafel flackern“. UX-Tafeln tragen die Pille „nicht unterstützt“, bleiben aber benutzbar. Tempo-Leiste einheitlich „fest 80“.
+- **Textwerkzeug im Editor:** Text (oder Symbol) in einer der Tafelschriften als schwebender Pixelblock, verschiebbar, mit ✓ festsetzen oder ✗ verwerfen; die Schriftliste ist dieselbe wie beim Lauftext, später importierte Schriften erscheinen von selbst.
+- **Firmware:** Host-/Origin-Prüfung (fremder Host oder fremder Origin-Kopf: 403, Zähler in der Diagnose); neue Glyphen in `RavestickBoard_Assets.h` und in der Tabelle des Sketches. **Nicht kompiliert, noch nicht auf der Hardware getestet.** Tests: Endung `0804`; für Reviews: [docs/AUDIT_HINWEISE.md](docs/AUDIT_HINWEISE.md).
+
+## Davor: v0.8.3-dev
 
 - **Import-Maske (GIF und Schwenk):** Knopf **1:1** setzt den Rahmen auf Pixelgröße, die Rahmengröße steht immer sichtbar daneben; **Rückgängig/Wiederherstellen** für alle Schritte der Maske.
 - **Schwenk:** Umschalter **Rahmen bewegen / Bahn bewegen**; im Bahn-Modus lässt sich die Laufbahn am Griff in der Mitte biegen.
 - **Frame-Editor:** „Duplizieren“ (früher „Neu“) und ein echtes **Neu** (leeres Bild); Werkzeuge **Linie, Rechteck, Kreis** (auch gefüllt).
 - **Ambiente:** die sieben getesteten Mischfarben als zusätzliche Kacheln („nur senden“).
-- **Firmware:** unverändert bis auf die Versionsnummer. **Kompiliert (1.624.683 Byte, 77 %), noch nicht auf der Hardware getestet.** Tests: Endung `0803`; für Reviews: [docs/AUDIT_HINWEISE.md](docs/AUDIT_HINWEISE.md).
+- **Firmware:** unverändert bis auf die Versionsnummer. **Kompiliert (1.624.683 Byte, 77 %), Hardwaretest bestanden** (77 von 87 Schritten in Ordnung, keine Fehler).
 
 Die Beschreibungen der älteren Versionen stehen im [CHANGELOG](CHANGELOG.md) und in der [Versionsgeschichte](VERSIONSGESCHICHTE.md).
 
@@ -63,7 +71,8 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 
 | Version | Datum | Stichworte |
 |---|---|---|
-| 0.8.3 | 27.11. | Import-Maske: 1:1-Knopf, Rückgängig/Wiederherstellen; Schwenk: Bahn bewegen; Editor: Duplizieren/Neu, Linie, Rechteck, Kreis; Mischfarben unter Ambiente; nur Weboberfläche, kompiliert (77 %), Hardwaretest steht aus |
+| 0.8.4 | 02.12. | Handy-Bedienung, neue Zeichen, Basisfarben/Mischfarben, Textwerkzeug im Editor, Host-/Origin-Prüfung in der Firmware; nicht kompiliert, Hardwaretest steht aus |
+| 0.8.3 | 27.11. | Import-Maske: 1:1-Knopf, Rückgängig/Wiederherstellen; Schwenk: Bahn bewegen; Editor: Duplizieren/Neu, Linie, Rechteck, Kreis; Mischfarben unter Ambiente; nur Weboberfläche, kompiliert (77 %), Hardwaretest bestanden (Rückfallversion) |
 | 0.8.2 | 27.11. | Bildart „Pixelgrafik“ (Mehrheitsfarbe, Automatik bei höchstens 16 Farben), Zahlenfelder, Rückfragen beim Quellwechsel, Korrekturen aus zwei Audits; nur Weboberfläche |
 | 0.8.1 | 26.11. | Schwenk mit zwei Rahmen (Start/Ende, Zoom, Anker, Vorlagen, ohne Überlappung), Frame-Editor mit Zeichenwerkzeugen, Rückfrage beim Verwerfen, Importmenü mit vier Kacheln |
 | 0.8.0 | 26.11. | Erster Stand von Schwenk und Frame-Editor (ersetzt durch 0.8.1) |
@@ -89,7 +98,7 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 ## Installation und Datensicherheit
 
 1. Vorab ein JSON-Backup aus der aktuell laufenden Firmware erstellen und lokal aufbewahren. Die bisherige Firmware als Rückfallversion sichern.
-2. In der Arduino IDE über **Sketch → Bibliothek einbinden → Bibliotheken verwalten** die Bibliothek **NimBLE-Arduino** (h2zero, Version 2.x; Apache-2.0) installieren und die Versionsnummer notieren (neu seit 0.6.1.10). Dann `firmware/RavestickBoard_v0_8_3/RavestickBoard_v0_8_3.ino` öffnen. **Alle acht Dateien** im selben Sketch-Ordner belassen: `.ino`, `RavestickBoard_WebUI.h`, `RavestickBoard_Assets.h`, `RavestickBoard_Library.h`, `RavestickBoard_Anim.h` (neu in 0.6.1.0), `RavestickBoard_v042.h`, `RavestickBoard_Icon.h` und `RavestickBoard_Ble.h` (neu in 0.6.1.10).
+2. In der Arduino IDE über **Sketch → Bibliothek einbinden → Bibliotheken verwalten** die Bibliothek **NimBLE-Arduino** (h2zero, Version 2.x; Apache-2.0) installieren und die Versionsnummer notieren (neu seit 0.6.1.10). Dann `firmware/RavestickBoard_v0_8_4/RavestickBoard_v0_8_4.ino` öffnen. **Alle acht Dateien** im selben Sketch-Ordner belassen: `.ino`, `RavestickBoard_WebUI.h`, `RavestickBoard_Assets.h`, `RavestickBoard_Library.h`, `RavestickBoard_Anim.h` (neu in 0.6.1.0), `RavestickBoard_v042.h`, `RavestickBoard_Icon.h` und `RavestickBoard_Ble.h` (neu in 0.6.1.10).
 3. Arduino IDE: **ESP32C3 Dev Module**, Espressif **3.3.12**, **USB CDC On Boot: Enabled**, **No OTA (2MB APP/2MB SPIFFS)**. Bestehendes Partitionsschema **nicht ändern**, **Erase All Flash deaktiviert** lassen.
 4. Nach dem Flashen mit WLAN `RavestickBoard` verbinden (seit 0.6.1.5; bis 0.6.1.4 `CoolLED1248`). Das Standardpasswort steht im Sketch (`WIFI_PASSWORD`) und ist damit öffentlich; es lässt sich unter **Einstellungen → WLAN-Passwort** ändern, die BOOT-Taste (im Betrieb 5 s halten) stellt das Standardpasswort und WPA2 wieder her. Dann `http://192.168.4.1` aufrufen. Bibliothek nicht neu formatieren; das Bibliotheksformat ist unverändert. Ausnahme seit 0.6.1.6: Blocktexte werden beim nächsten Speichern mit 40 Seitenplätzen abgelegt und sind danach für 0.6.1.5 und älter nicht mehr lesbar (JSON-Backup!). Für Animationen muss das Dateisystem eingerichtet sein (wie für die Bibliothek); der Ordner `/rb-anim` wird beim Start angelegt. Falls das Homescreen-Icon nicht übernommen wird, die Verknüpfung über Safari erneut hinzufügen.
 5. Nach Änderungen an `web/index.html`: `python tools/sync_web.py` erzeugt den gzip-Webheader neu.
@@ -99,11 +108,11 @@ Vollständige Tabelle: [VERSIONSGESCHICHTE.md](VERSIONSGESCHICHTE.md) · Einzelh
 - **Funktionen nach Themen:** [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)
 - **Technik und Formate:** [docs/TECHNIK.md](docs/TECHNIK.md) · **Diagnose:** [docs/DIAGNOSE.md](docs/DIAGNOSE.md) · **Entscheidungen:** [docs/ENTSCHEIDUNGEN.md](docs/ENTSCHEIDUNGEN.md)
 - **Roadmap und Themenspeicher:** [docs/ROADMAP.md](docs/ROADMAP.md), [docs/THEMENSPEICHER.md](docs/THEMENSPEICHER.md) · **Quellen und Lizenzen:** [docs/QUELLEN_UND_LIZENZEN.md](docs/QUELLEN_UND_LIZENZEN.md)
-- **Hardwaretest 0.8.3:** [Testplan](docs/TESTPLAN_v0.8.3.md) (dieselben Schritte als Excel-Datei); [Hinweise für Audits](docs/AUDIT_HINWEISE.md); ältere Pläne in [docs/archive/](docs/archive/)
+- **Hardwaretest 0.8.4:** [Testplan](docs/TESTPLAN_v0.8.4.md) (dieselben Schritte als Excel-Datei); [Hinweise für Audits](docs/AUDIT_HINWEISE.md); ältere Pläne in [docs/archive/](docs/archive/)
 - **Kurzbefehle (iPhone, Android):** [docs/KURZBEFEHLE.md](docs/KURZBEFEHLE.md)
 - **Älter:** [Bibliotheksformat](docs/archive/BIBLIOTHEK_v0.4.1.md), [letzte ausführliche Installationsanleitung](docs/archive/INSTALLATION_v0.4.2.4.1.md)
 
-**Teststand v0.8.3 (Tests mit Endung `0803`):** alle Tests am Rechner grün (Host-Tests und Browser-Tests mit Chromium und nachgebildeter Firmware-Schnittstelle); Einzelheiten in [tests/README.md](tests/README.md).
+**Teststand v0.8.4 (Tests mit Endung `0804`):** alle Tests am Rechner grün (Host-Tests und Browser-Tests mit Chromium und nachgebildeter Firmware-Schnittstelle); Einzelheiten in [tests/README.md](tests/README.md).
 
 ## Mitmachen und Sicherheit
 

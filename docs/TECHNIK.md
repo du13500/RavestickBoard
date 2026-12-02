@@ -1,3 +1,11 @@
+## Technischer Nachtrag v0.8.4: Handy, Zeichensatz, Textwerkzeug, Host-/Origin-Prüfung (02.12.2026)
+
+- **Firmware:** gegenüber 0.8.3 geändert: `FW_VERSION` („0.8.4-dev“), `RavestickBoard_Assets.h` (91 Zeichen je Original-Schrift, erzeugt mit `tools/generate_glyphs.py`), `FONT[]` und `displayCp()` im Sketch, Host-/Origin-Prüfung, neu erzeugtes `RavestickBoard_WebUI.h` (HTML 524.029 Byte, gepackt 149.355 Byte). `tests/test_build_0804.py` vergleicht die übrigen Firmwaredateien mit `RavestickBoard_v0_8_3` (SKIP, wenn der Ordner fehlt).
+- **Zeichen:** Original-Schriften 35 Byte je Zeichen (Codepunkt u16, Breite, 16 Zeilen u16, Bit `Breite−1−x`). Engschrift/Mini 5 × 7 in `FONT[]`. Mini zeigt nur Großbuchstaben (`displayCp`: ç→Ç, ş→Ş, ğ→Ğ, ı→I). Apostroph-Varianten werden vor der Darstellung auf `'` abgebildet (Web `RB_APOSTROPHES`).
+- **Host/Origin:** `rbHostIsIp(host)` (vier Zifferngruppen, optional `:Port`, leerer Host erlaubt), `rbOriginOk(host, origin)` (Origin leer oder genau `http://` + Host); Origin-Kopf wird über `collectHeaders` gesammelt; 403 über `respond`; Zähler `httpOriginRejected` in der Diagnose.
+- **Textwerkzeug:** `adTextRender(text, fontIdx, color)` ruft `rbTokensOf` und `rbDrawTokens` mit einem Sammler (`sink`, ohne Beschnitt an der Tafelbreite) auf und schneidet auf die Pixelgrenzen zu. Zustand `AD.txt = {text, font}` neben `AD.flt` (Pixelblock) und `AD.sel`; `adCommitFloat` beendet den Textmodus; Verwerfen über `adRollback`. Das Symbolfenster bekommt die Klasse `over-editor` (z-index 500 über dem Editor).
+- **Symbolfenster:** `rbSymLayout()` entscheidet je Render zwischen automatisch (Klasse `tall` bei „Alle Symbole“/Suche) und gemerkter Höhe (`sized`, CSS-Variable `--sym-h`, Schlüssel `rb-symbol-height`).
+
 ## Technischer Nachtrag v0.8.3: 1:1, Bahn, Verlauf, Formen, Mischfarben (27.11.2026)
 
 - **Firmware:** gegenüber 0.8.2 nur `FW_VERSION` („0.8.3-dev“) und das neu erzeugte `RavestickBoard_WebUI.h` (HTML 510.744 Byte, gepackt 145.780 Byte). `tests/test_build_0803.py` vergleicht weiter mit `RavestickBoard_v0_7_2` (SKIP, wenn der Ordner fehlt).

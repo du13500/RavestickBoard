@@ -1,4 +1,4 @@
-# Third-party notices — RavestickBoard v0.8.3-dev
+# Third-party notices — RavestickBoard v0.8.4-dev
 
 ## Lucide Icons
 

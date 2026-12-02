@@ -1,6 +1,6 @@
 # Hinweise für Audits und Reviews (RavestickBoard)
 
-**Stand: 27.11.2026 (v0.8.3-dev; gegenüber 0.8.2 nur Weboberfläche: 1:1, Bahn, Verlauf, Formen, Mischfarben).** Diese Datei ist für Reviewer, menschliche wie KI-gestützte: Sie sagt, was bewusst so ist, was bekannt offen ist, was ein Review hier nicht ausführen kann und welche Befunde schon geprüft sind. Sie ersetzt keine Prüfung; wer etwas anders sieht, soll es melden. Aber bitte erst hier nachlesen, damit Zeit auf Neues geht. Wird bei jedem Build fortgeschrieben; Entscheidungen mit Begründung stehen in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md), Pläne in [ROADMAP.md](ROADMAP.md).
+**Stand: 02.12.2026 (v0.8.4-dev; gegenüber 0.8.3: Weboberfläche mit Handy-Bedienung, Zeichensatz, Basis-/Mischfarben, Textwerkzeug; Firmware mit neuen Zeichen und Host-/Origin-Prüfung).** Diese Datei ist für Reviewer, menschliche wie KI-gestützte: Sie sagt, was bewusst so ist, was bekannt offen ist, was ein Review hier nicht ausführen kann und welche Befunde schon geprüft sind. Sie ersetzt keine Prüfung; wer etwas anders sieht, soll es melden. Aber bitte erst hier nachlesen, damit Zeit auf Neues geht. Wird bei jedem Build fortgeschrieben; Entscheidungen mit Begründung stehen in [ENTSCHEIDUNGEN.md](ENTSCHEIDUNGEN.md), Pläne in [ROADMAP.md](ROADMAP.md).
 
 ## 1. Bindende Entscheidungen (nicht als Fehler melden)
 
@@ -11,20 +11,21 @@
 - **Das Limit von 40 Animationen** (`RB61_MAX_ANIMS`) und die Animationsgröße (64 × 16, höchstens 79 Frames, eine Zeit je Animation) sind Entscheidungen, keine Mängel; die Grenze wird nach dem Hardwaretest mit Messwerten neu bewertet.
 - **Der Frame-Editor funktioniert auf dem Handy nur im Querformat** und nur bei ausreichend großem Zeichenfeld (ein Tafelpixel mindestens 6 Bildschirmpixel). Das ist gewollt (ADR zu Editor).
 - **Rückfragen beim Verwerfen** nutzen den `confirm()`-Dialog des Browsers (ADR-2026-11-26-Q); ein eigener Dialog ist nicht vorgesehen.
-- **Die Firmware ändert in 0.8.x nur die Versionsnummer und Kommentar-/Diagnosetexte** gegenüber 0.7.2; alle Änderungen liegen in der Weboberfläche. Ein Reviewer, der Firmwarefehler in 0.8.x sucht, findet sie im Stand 0.7.2.
+- **Die Firmware änderte in 0.8.0 bis 0.8.3 nur Versionsnummer und Kommentar-/Diagnosetexte** gegenüber 0.7.2. **0.8.4 ändert sie erstmals wieder:** Zeichentabellen (`RavestickBoard_Assets.h`, `FONT[]`, `displayCp`) und die Host-/Origin-Prüfung (`rbHostIsIp`, `rbOriginOk`, `httpOriginCheck`). Diese Teile sind nur am Rechner (Host-Test mit dem echten Sketch-Code) geprüft, nicht kompiliert, nicht auf der Hardware.
+- **Das Textwerkzeug rendert mit dem Lauftext-Maler** (`rbDrawTokens` mit Pixelsammler), damit Editor und Tafel dieselben Zeichen zeigen; es gibt keine zweite Schriftlogik.
 
 ## 2. Akzeptierte Risiken
 
-- Kein Schutz gegen Zugriffe anderer Geräte im selben WLAN außer dem Passwort; keine Origin-/Host-Prüfung (RB-007). Eine kleine Prüfung ist Kandidat für die Firmware-Runde.
-- Zwei Geräte gleichzeitig: „Nur senden“ und dasselbe Bearbeiten (F-009/F-010, RB-003/004/005/013) sind in der Firmware nicht abgesichert; kommen nach dem Hardwaretest.
+- Kein Schutz gegen Zugriffe anderer Geräte im selben WLAN außer dem Passwort. Seit 0.8.4 prüft die Firmware Host- und Origin-Kopf (RB-007: nur IPv4-Host, Origin muss zum Host passen); fremde Geräte, die ohne Origin-Kopf und mit IP-Adresse anfragen (curl), kommen weiter durch, solange sie im WLAN sind.
+- Zwei Geräte gleichzeitig (F-009/F-010, RB-003/004/005/013): Uploads sind über Token (`rb61UpToken`) und Auftragsreservierung (409 bei Beschäftigt) geschützt, die Tasten sperren während der Übertragung. Offen bleibt „zuletzt gespeicherte Fassung gewinnt“, wenn zwei Geräte dieselbe Animation bearbeiten; bewusst akzeptiert (Einzelgerät, ein Benutzer).
 - Ein Bluetooth-Befehl wird nicht einzeln quittiert und zugeordnet (RB-006); 0.7.2 lief ohne Fehler (1665 Schreibvorgänge).
 - Safari/iOS-Verhalten (Gesten, Stift, Speicher) ist nicht automatisch prüfbar.
 
 ## 3. Bewusst offen (kommt, aber nicht in dieser Version)
 
-- Firmware-Runde nach dem Hardwaretest: F-009/F-010 = RB-003/004/005/013, RB-006 (Quittungen), RB-008 (Journal), RB-012, RB-018 bis RB-020, Host-/Origin-Prüfung.
+- Firmware-Runde: RB-006 (Quittungen; erst mit echter Tafel bestätigen), RB-008 (Journal), RB-012, RB-018 bis RB-020. Der Wortlaut dieser Befunde liegt nicht im Repo; wer sie meldet, bitte mit Fundstelle.
 - Eigener Qualitätsstand: CI (RB-010), Modularisierung der `index.html`, CSS-Aufräumen (RB-022/023/025/027), Seitenzoom (RB-028, ADR-I), doppelter Uploader.
-- Funktionen: Textwerkzeug und Formen im Editor, BDF-Schriftimport, Mehrsprachigkeit DE/EN (siehe Roadmap bis 1.0.0).
+- Funktionen: Uhr-Animation, BDF-Schriftimport, Mehrsprachigkeit DE/EN (siehe Roadmap bis 1.0.0).
 - Nicht entfernt, weil kompatibel/benutzt: `samplePage` (vom Test benutzt), `animPan.geoNow` (Test), Feld `libraryShortcuts` und `animImp.name` (Rückfrage offen; kein Schaden).
 
 ## 4. Was ein Review hier nicht ausführen kann
@@ -54,7 +55,9 @@
 | RB-014 GIF-Decoder nimmt unvollständige Daten an | bestätigt | behoben 0.8.2 (Fehlermeldung) |
 | RB-001/RB-007 Passwort, Origin | bewusst / akzeptiert | siehe Abschnitte 1 und 2 |
 | RB-002 Hang-Auslöser im Entwicklungsprofil | bewusst | siehe Abschnitt 1 |
-| RB-003/004/005/013, RB-006, RB-008, RB-012, RB-018 bis RB-020 | Firmware | offen, Firmware-Runde |
+| RB-007 Origin/Host | bestätigt | behoben 0.8.4 (Host-/Origin-Prüfung, nur Rechnertest) |
+| RB-003/004/005/013 (F-009/F-010) | neu bewertet | Upload-Token und Reservierung vorhanden; Rest akzeptiert (Abschnitt 2) |
+| RB-006, RB-008, RB-012, RB-018 bis RB-020 | Firmware | offen, Firmware-Runde |
 | RB-010, RB-022/023/025/027, RB-028 | Qualitätsstand | offen, später |
 
 Nicht genannte Nummern sind hier nicht einzeln eingeordnet; wer sie für wichtig hält, bitte mit Fundstelle melden.
